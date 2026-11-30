@@ -1,6 +1,5 @@
-
-
 GEVA MODEL
+
 Consider:
 r = recombination rate per base per generation
 T = TMRCA (in generations)
@@ -17,10 +16,14 @@ We want to use d from both sides (h = d_r+d_l), so:
 
 p(d_l,d_r|T)=(2rT)^2 e^(-2rT(d_l+d_r))
 
+Prior Distribution of Coalescence Time 
 The waiting time until the first coalescent event for two randomly sampled lineages is exponentially distributed with rate 1/2Ne, with probability density:
 p(T) = (1/2Ne)  e^((-T/2Ne) ),for T ≥ 0
+
+Posterior Distribution
 According to Base theorem:
 p(T│d_l,d_r )=p(d_l,d_r│T)p(T)=(2rT)^2 e^(-2rT(d_l+d_r))∙(1/2Ne)  e^((-T/2Ne) )
+
 
 ideas:
 - class of mutations which, on one hand, is not fixed in humans, so it appears recent, but actually it's very old. It's so old that there was time for the mutation to flip back again and expand sufficiently in modern-day humans. 
