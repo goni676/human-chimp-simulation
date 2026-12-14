@@ -410,7 +410,37 @@ fig.tight_layout()
 fig.savefig(f"random{N_MUTATIONS}_TMRCA_correlation_heatmap.png", dpi=300)
 plt.close(fig)
 
+selected = shared_segments_by_mutation(
+    mts, df_mut, human_samples, n_mutations=10, seed=42
+)
 
+pair_columns = ["pairs", "segment_lengths", "pair_tmrcas"]
+pairs = (
+    selected[["Mutation_ID", "position", *pair_columns]]
+    .explode(pair_columns, ignore_index=True)
+    .dropna(subset=pair_columns)
+    .rename(columns={
+        "segment_lengths": "length_bp",
+        "pair_tmrcas": "tmrca_generations",
+    })
+)
+
+pairs[["sample_1", "sample_2"]] = pairs.pop("pairs").tolist()
+pairs = pairs.astype({"length_bp": float, "tmrca_generations": float})
+pairs.to_csv("pair_lengths.csv", index=False)
+
+for mutation_id, group in pairs.groupby("Mutation_ID"):
+    fig, ax = plt.subplots(figsize=(7, 5), layout="constrained")
+    ax.scatter(group["length_bp"], group["tmrca_generations"], s=8, alpha=0.25)
+    ax.set(
+        xscale="log",
+        yscale="log",
+        xlabel="Shared segment length (bp)",
+        ylabel="Pairwise TMRCA (generations)",
+        title=f"Mutation {mutation_id}",
+    )
+    fig.savefig(f"mutation_{mutation_id}.png", dpi=160)
+    plt.close(fig)
 
 # #plot
 # plot_df = fixed_segments.dropna(
