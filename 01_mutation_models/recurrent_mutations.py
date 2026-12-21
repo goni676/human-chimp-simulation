@@ -1,5 +1,11 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MUTATION_VARIANTS_TABLE_DIR = ROOT / "01_mutation_models/finite_model/results/mutation_variants_table"
+MUTATION_VARIANTS_TABLE_DIR.mkdir(parents=True, exist_ok=True)
+
 import pandas as pd
-df = pd.read_csv("finite_mutations_1000.csv")
+df = pd.read_csv(MUTATION_VARIANTS_TABLE_DIR / "finite_mutations_1000.csv")
 flipping_ids = set()
 
 for site_id, group in df.groupby("Site_ID"):
@@ -21,4 +27,4 @@ for site_id, group in df.groupby("Site_ID"):
 df_flipping = df[df["Mutation_ID"].isin(flipping_ids)].copy()
 df_flipping = df_flipping.sort_values(["Site_ID", "Mutation_Age"],ascending=[True, False])
 
-df_flipping.to_csv("flipping_mutations.csv", index=False)
+df_flipping.to_csv(MUTATION_VARIANTS_TABLE_DIR / "flipping_mutations.csv", index=False)

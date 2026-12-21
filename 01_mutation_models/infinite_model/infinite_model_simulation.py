@@ -1,3 +1,11 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+INFINITE_MODEL_DIR = ROOT / "01_mutation_models/infinite_model/results"
+INFINITE_MODEL_DIR.mkdir(parents=True, exist_ok=True)
+TMRCA_DIR = ROOT / "01_mutation_models/figures/tmrca"
+TMRCA_DIR.mkdir(parents=True, exist_ok=True)
+
 
 import msprime
 import pandas as pd
@@ -102,7 +110,7 @@ for var in mts.variants(samples=human_samples):
         tmrca = find_tmrca(mts.at(var.site.position), human_carriers)
     df_var.loc[i] = [var.site.id, var.site.position, var.alleles, np.array(var.alleles)[sorted(alleles_set_in_human)], human_genotypes, fixed, tmrca, mutation_age]
     i += 1
-df_var.to_csv(f"variants_infinite_{SAMPLES}.csv", index=False)
+df_var.to_csv(INFINITE_MODEL_DIR / f"variants_infinite_{SAMPLES}.csv", index=False)
 
 
 def plot_fixation(df, filename, n_bins=100, color="blue"):
@@ -117,7 +125,7 @@ def plot_fixation(df, filename, n_bins=100, color="blue"):
         ax.grid(True)
     axes[0].set_ylabel("Fraction fixed in the human sample")
     fig.tight_layout()
-    fig.savefig(filename, dpi=300, bbox_inches="tight")
+    fig.savefig(TMRCA_DIR / filename, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 # Keep mutations with human carriers for both fixation plots.

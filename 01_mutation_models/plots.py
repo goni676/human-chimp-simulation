@@ -1,3 +1,13 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+COMPARISON_DIR = ROOT / "01_mutation_models/figures/comparison"
+COMPARISON_DIR.mkdir(parents=True, exist_ok=True)
+INFINITE_MODEL_DIR = ROOT / "01_mutation_models/infinite_model/results"
+INFINITE_MODEL_DIR.mkdir(parents=True, exist_ok=True)
+MUTATION_VARIANTS_TABLE_DIR = ROOT / "01_mutation_models/finite_model/results/mutation_variants_table"
+MUTATION_VARIANTS_TABLE_DIR.mkdir(parents=True, exist_ok=True)
+
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import FuncFormatter
@@ -34,7 +44,7 @@ def plot_fixation(df, filename, n_bins=100, color="blue"):
                 bbox=dict(facecolor="white", edgecolor="none", alpha=0.8),
             )
     fig.tight_layout()
-    fig.savefig(filename, dpi=300, bbox_inches="tight")
+    fig.savefig(COMPARISON_DIR / filename, dpi=300, bbox_inches="tight")
 
 
 
@@ -60,10 +70,10 @@ def plot_distribution(df_fixed, name, color):
 
     
     fig.tight_layout()
-    fig.savefig(f"{name}_distributions.png",dpi=300,bbox_inches="tight")
+    fig.savefig(COMPARISON_DIR / f"{name}_distributions.png",dpi=300,bbox_inches="tight")
 
-df_mut = pd.read_csv("finite_mutations_1000.csv")
-df_mut_inf = pd.read_csv("variants_infinite_1000.csv")
+df_mut = pd.read_csv(MUTATION_VARIANTS_TABLE_DIR / "finite_mutations_1000.csv")
+df_mut_inf = pd.read_csv(INFINITE_MODEL_DIR / "variants_infinite_1000.csv")
 plot_distribution(df_mut[df_mut["fixed"] == True], "finite-sites model", "blue")
 plot_distribution(df_mut_inf[df_mut_inf["fixed"] == True], "infinite-sites model", "green")
 # #use the same human-carrier mutations for both panels

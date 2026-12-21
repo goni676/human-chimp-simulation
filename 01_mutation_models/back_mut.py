@@ -1,3 +1,11 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HEATMAPS_DIR = ROOT / "01_mutation_models/figures/heatmaps"
+HEATMAPS_DIR.mkdir(parents=True, exist_ok=True)
+TMRCA_DIR = ROOT / "01_mutation_models/figures/tmrca"
+TMRCA_DIR.mkdir(parents=True, exist_ok=True)
+
 
 import msprime
 import pandas as pd
@@ -220,7 +228,7 @@ def create_heatmap(site_id):
     plt.yticks(ticks, labels, rotation=0)
 
     plt.tight_layout()
-    plt.savefig(f"heatmap_site_{site_id}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(HEATMAPS_DIR / f"heatmap_site_{site_id}.png", dpi=300, bbox_inches="tight")
 
     plt.figure(figsize=(8, 5))
 
@@ -243,7 +251,7 @@ def create_heatmap(site_id):
 
     plt.legend()
     plt.tight_layout()
-    plt.savefig(f"tmrca_distribution_site_{site_id}.png", dpi=300, bbox_inches="tight")
+    plt.savefig(TMRCA_DIR / f"tmrca_distribution_site_{site_id}.png", dpi=300, bbox_inches="tight")
 
     t_11 = np.sort(df_11["tmrca_generations"].dropna().to_numpy())
     t_01 = np.sort(df_01["tmrca_generations"].dropna().to_numpy())
@@ -266,7 +274,7 @@ def create_heatmap(site_id):
 
     plt.legend()
     plt.tight_layout()
-    plt.savefig(f"cumulative_tmrca_site_{site_id}.png", dpi=300)
+    plt.savefig(TMRCA_DIR / f"cumulative_tmrca_site_{site_id}.png", dpi=300)
 
 create_heatmap(7701)
 create_heatmap(36025)

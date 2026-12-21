@@ -7,3 +7,14 @@ __pycache__/
 *.trees
 *.csv
 *.png
+# Keep previously tracked figures under version control
+!/01_mutation_models/figures/tmrca/cumulative_tmrca_site_12.png
+!/01_mutation_models/figures/tmrca/cumulative_tmrca_site_17.png
+!/01_mutation_models/figures/tmrca/cumulative_tmrca_site_3.png
+!/01_mutation_models/figures/tmrca/cumulative_tmrca_site_36025.png
+!/01_mutation_models/figures/tmrca/cumulative_tmrca_site_7701.png
+!/01_mutation_models/figures/heatmaps/heatmap_site_12.png
+!/01_mutation_models/figures/heatmaps/heatmap_site_17.png
+!/01_mutation_models/figures/heatmaps/heatmap_site_3.png
+!/01_mutation_models/figures/heatmaps/heatmap_site_36025.png
+!/01_mutation_models/figures/heatmaps/heatmap_site_7701.png
