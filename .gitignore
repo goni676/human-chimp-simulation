@@ -18,3 +18,8 @@ __pycache__/
 !/01_mutation_models/figures/heatmaps/heatmap_site_3.png
 !/01_mutation_models/figures/heatmaps/heatmap_site_36025.png
 !/01_mutation_models/figures/heatmaps/heatmap_site_7701.png
+
+# Selected shared segment results (large table tracked as gzip)
+!/02_shared_segments/results/pair_lengths.csv
+!/02_shared_segments/results/random1000_mutation_summary.csv
+!/02_shared_segments/results/shared_segments_tmrca_100.csv
